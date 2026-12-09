@@ -1,0 +1,14 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {"type": "firmware", "name": "acme-sensor", "version": "0.9"}
+  },
+  "components": [
+    {"type": "library", "name": "left-pad", "version": "1.3.0", "purl": "pkg:npm/left-pad@1.3.0"},
+    {"type": "library", "name": "openssl", "version": "1.0.1f", "purl": "pkg:generic/openssl@1.0.1f"},
+    {"type": "library", "name": "vendor-blob", "version": "9.9", "cpe": "cpe:2.3:a:acme:vendor_blob:9.9:*:*:*:*:*:*:*"},
+    {"type": "library", "name": "mystery-lib", "version": "0.1"}
+  ]
+}

@@ -1,0 +1,19 @@
+# The image contains glibc 2.36-9+deb12u1, which is affected by "Looney
+# Tunables" (CVE-2023-4911), in the CISA KEV catalogue. The SBOM lists the
+# installed packages, libc6 and libc-bin. Debian records the vulnerability
+# under the source package, glibc, which the package URLs name in a qualifier
+# ("upstream" as Syft writes it, "source" as osv-scanner does).
+#
+# A lookup by the installed name finds nothing. This fixture makes sure the
+# lookup goes by the source package.
+#
+# The first package URL is exactly what Syft 1.57 writes, including the point
+# release "debian-12.1". The vulnerability database knows the release as
+# "Debian:12"; a lookup for "12.1" finds nothing either.
+answer: needs-decision
+cases:
+  - CVE-2023-4911
+checked: 3
+unchecked: 0
+notes: 0
+product: acme-edge-image

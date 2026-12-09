@@ -1,0 +1,10 @@
+# The same vulnerable glibc as in glibc-debian-source-in-purl, in an SPDX
+# document that names the source package the way Trivy does: in the package's
+# sourceInfo ("built package from: glibc 2.36-9+deb12u1").
+answer: needs-decision
+cases:
+  - CVE-2023-4911
+checked: 1
+unchecked: 0
+notes: 0
+product: acme-edge-image

@@ -1,0 +1,17 @@
+# A KNOWN LIMIT, pinned so that it is never hidden.
+#
+# This is the same vulnerable glibc as in glibc-debian-source-in-purl, but the
+# SBOM says nowhere that libc6 is built from glibc. Debian records
+# CVE-2023-4911 under glibc, so the tool cannot find it.
+#
+# The answer is therefore "no", and that is wrong for this product. What the
+# test checks is that the report carries a note saying the answer is not
+# reliable for operating-system packages whose source the SBOM does not name.
+# If the tool ever learns to resolve source packages by itself, change this
+# to needs-decision with CVE-2023-4911 and notes: 0.
+answer: "no"
+cases: []
+checked: 1
+unchecked: 0
+notes: 1
+product: acme-edge-image

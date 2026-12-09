@@ -1,0 +1,28 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "acme-edge-image",
+  "documentNamespace": "https://example.com/spdx/acme-edge-image-1",
+  "creationInfo": {
+    "created": "2026-12-01T00:00:00Z",
+    "creators": ["Tool: example"]
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-libc6",
+      "name": "libc6",
+      "versionInfo": "2.36-9+deb12u1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "sourceInfo": "built package from: glibc 2.36-9+deb12u1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u1?arch=amd64&distro=debian-12"
+        }
+      ]
+    }
+  ]
+}

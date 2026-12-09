@@ -1,0 +1,38 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "acme-appliance-image",
+  "documentNamespace": "https://example.com/spdx/acme-appliance-image-1",
+  "creationInfo": {
+    "created": "2026-12-01T00:00:00Z",
+    "creators": ["Tool: example"]
+  },
+  "packages": [
+    {
+      "name": "acme-appliance",
+      "SPDXID": "SPDXRef-Product",
+      "versionInfo": "5.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "sudo",
+      "SPDXID": "SPDXRef-Package-sudo",
+      "versionInfo": "1.8.27-1+deb10u2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:deb/debian/sudo@1.8.27-1%2Bdeb10u2?arch=amd64&distro=debian-10"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {"spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES", "relatedSpdxElement": "SPDXRef-Product"},
+    {"spdxElementId": "SPDXRef-Product", "relationshipType": "CONTAINS", "relatedSpdxElement": "SPDXRef-Package-sudo"}
+  ]
+}

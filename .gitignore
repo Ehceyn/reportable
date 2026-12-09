@@ -1,0 +1,18 @@
+# Build output
+/bin/
+/dist/
+/reportable
+*.exe
+*.test
+*.out
+
+# Internal planning documents. They are not part of the open-source project.
+# Remove these lines only if you mean to publish them.
+/PLAN.md
+/RUNNING-BOTH.md
+
+# Editor and tool folders
+.qodo/
+.idea/
+.vscode/
+.DS_Store

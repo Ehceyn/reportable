@@ -1,0 +1,10 @@
+{
+  "query": {
+    "package": {
+      "ecosystem": "Alpine",
+      "name": "busybox"
+    },
+    "version": "1.31.1-r9"
+  },
+  "result": {}
+}

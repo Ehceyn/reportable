@@ -1,0 +1,89 @@
+# Daily check for reportable vulnerabilities (EU Cyber Resilience Act, Article 14).
+#
+# Copy this file to .github/workflows/reportable.yml in the repository of your
+# product, then:
+#
+#   1. Replace OWNER/reportable@v0.1.0 with the release you want to use.
+#   2. Point the check at your product (see "What is checked" below).
+#
+# What it does: every day, and on every push to main, it compares the
+# components of your product with the public lists of exploited
+# vulnerabilities. The run FAILS when a person has to act: a flagged
+# vulnerability needs a decision, or a notification is due. GitHub then sends
+# its usual "run failed" e-mail, and the reason is on the run's summary page.
+# The case file in .reportable/ is committed back to the repository, so the
+# time each vulnerability was first seen is on record.
+#
+# A failed run is the alarm. Make sure its e-mail reaches someone who will
+# act on it within hours: the first deadline of Article 14 is 24 hours.
+
+name: CRA reporting check
+
+on:
+  schedule:
+    # Every day at 05:17 UTC. Pick your own minute: runs scheduled on the
+    # hour are often delayed. Note that GitHub switches schedules off in a
+    # public repository that has had no activity for 60 days.
+    - cron: "17 5 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to commit the case file
+
+# One check at a time, so that two runs never write the case file at once.
+concurrency:
+  group: reportable
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # What is checked. Use the one that matches what you ship:
+      #
+      #   sbom: sbom.cdx.json          the SBOM of your release (best: it
+      #                                describes exactly what you ship)
+      #   image-archive: image.tar     a container image, saved with "docker save"
+      #   dir: .                       the lockfiles and manifests in the repository
+      #
+      # If an earlier step of this job builds the SBOM or the image, put that
+      # step above this one.
+      - name: Check
+        uses: OWNER/reportable@v0.1.0
+        with:
+          dir: .
+
+      # Runs even when the check failed: a check that asks for a decision
+      # has recorded a new case, and that record is the point.
+      - name: Record the result
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -d .reportable ]; then
+            exit 0
+          fi
+          git add .reportable
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record the CRA reporting check"
+          # Someone may have pushed while the check ran.
+          git pull --rebase
+          git push
+
+# Notes
+#
+# - Decisions are made on your own machine, not here: run "reportable decide"
+#   and "reportable mark" in a clone of the repository and push the result.
+#   The next check picks it up.
+# - If the main branch is protected, the push in the last step is refused.
+#   Allow the GitHub Actions bot to push, or give the check its own branch
+#   or repository and pass its directory as "state-dir".
+# - To check each released version, run the check on the SBOM of every
+#   version that is still in your customers' hands, each with its own
+#   "state-dir". A vulnerability can be listed long after the release.

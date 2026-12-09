@@ -1,0 +1,4 @@
+# Text files are stored and checked out with LF line endings on every system.
+# The tests compare the program's output with files in testdata/, and the
+# notification templates are built into the program as they are on disk.
+* text=auto eol=lf

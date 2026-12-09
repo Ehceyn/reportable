@@ -1,0 +1,9 @@
+# busybox 1.31.1-r9 on Alpine 3.11 has known vulnerabilities, but none of them
+# is on a list of exploited vulnerabilities. Known is not the same as
+# exploited, so the answer is "no".
+answer: "no"
+cases: []
+checked: 1
+unchecked: 0
+notes: 1
+product: acme-sensor-firmware

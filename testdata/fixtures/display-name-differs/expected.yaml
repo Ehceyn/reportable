@@ -1,0 +1,11 @@
+# The component's name and version are written for people ("Apache Log4j
+# Core", "2.14.1 (bundled)"). Its package URL says what it is. The lookup must
+# go by the package URL, or Log4Shell is missed.
+answer: needs-decision
+cases:
+  - CVE-2021-44228
+  - CVE-2021-45046
+checked: 1
+unchecked: 0
+notes: 0
+product: acme-gateway

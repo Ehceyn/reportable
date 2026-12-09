@@ -1,0 +1,7 @@
+# Nothing here is on a list of exploited vulnerabilities.
+answer: "no"
+cases: []
+checked: 1
+unchecked: 0
+notes: 0
+product: acme-web

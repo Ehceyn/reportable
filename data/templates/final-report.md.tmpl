@@ -1,0 +1,75 @@
+# Final report: {{.ID}}
+
+> Draft prepared by Reportable {{.ToolVersion}} on {{.Generated}}.
+> Nothing has been submitted. This is not legal advice.
+>
+> Check every value, complete the parts marked `[FILL IN]`, then enter them in the
+> ENISA Single Reporting Platform: {{.PortalURL}}
+>
+> Field numbers and names follow the platform's glossary, version 1.7
+> (27 November 2026). The live form may have changed since.
+
+{{if .Due -}}
+**Due: {{.Due}}** ({{.LegalBasis}}: no later than 14 days after a corrective or mitigating measure is available).
+{{- else -}}
+**Due: 14 days after a corrective or mitigating measure is available** ({{.LegalBasis}}).
+No such date is recorded yet. When a measure is available, record it with
+`reportable mark {{.ID}} --fix-available <time>` and the due date will be worked out.
+{{- end}}
+
+The platform accepts the final report only after the early warning and the
+72-hour notification have been submitted. After the final report is submitted,
+the notification can no longer be edited.
+
+## Required
+
+### 16. Corrective or mitigating measures taken (max. 2000 characters)
+
+{{fill "everything you did to correct or contain the issue"}}
+
+### 17. Corrective or mitigating measures that users can take (max. 4000 characters)
+
+{{fill "step-by-step guidance for users: the version to install, and anything else they should do"}}
+
+### v22. Date when a corrective or mitigating measure became available
+
+{{if .FixAvailableAt}}{{.FixAvailableAt}}{{else}}{{fill "date and time the measure became available"}}{{end}}
+
+### v23. Details about the security update or corrective measure available (max. 2000 characters)
+
+{{fill "the security update or other corrective measure: version numbers, where to get it, how it is delivered"}}
+
+### v24. Description of the severity of the vulnerability (max. 4000 characters)
+
+Article 14(2)(c)(i) asks for a description of the vulnerability, including its
+severity and impact.
+{{if .Severity}}
+Published severity score for this vulnerability: {{.Severity}} (CVSS base score, from the public vulnerability record). Say how severe it is in your product, which may differ.
+{{end}}
+{{fill "the technical description of the vulnerability and how severe it is in your product"}}
+
+### v25. Description of the impact of the vulnerability (max. 4000 characters)
+
+{{fill "what an attacker could do and did do: data, functions and users affected"}}
+
+## Required if the information is available
+
+### v27. Malicious actor that has exploited or is exploiting the vulnerability (max. 100 characters)
+
+{{fill "confirmed information about the actor, or \"Unknown\""}}
+
+## What the tool knows about this vulnerability
+{{if .Title}}
+{{.Title}}
+{{end}}{{if .Description}}
+{{.Description}}
+{{end}}
+- Product: {{if .ProductName}}{{.ProductName}}{{else}}not recorded{{end}}{{if .ProductVersions}}, version {{.ProductVersions}}{{end}}
+- Affected component: {{if .Components}}{{.Components}}{{else}}not recorded{{end}}
+- You became aware: {{.AwareAt}}
+{{- range .Evidence}}
+- Listed as exploited by {{.Source}} ({{.Ref}}){{if .Since}} since {{.Since}}{{end}}{{if .Detail}}; {{.Detail}}{{end}}
+{{- end}}
+{{if .AssessmentNote}}
+Your recorded note: {{.AssessmentNote}}
+{{end}}

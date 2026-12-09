@@ -1,0 +1,42 @@
+# Release build. Run by .github/workflows/release.yml when a version tag is
+# pushed. Check a change to this file with: goreleaser check
+version: 2
+
+project_name: reportable
+
+builds:
+  - id: reportable
+    main: ./cmd/reportable
+    binary: reportable
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      # The path before ".Version" is the module path from go.mod followed by
+      # the package. If the module is renamed, change it here too.
+      - -s -w -X reportable/internal/version.Version={{ .Version }}
+
+archives:
+  - formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github-native

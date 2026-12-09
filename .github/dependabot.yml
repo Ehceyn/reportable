@@ -1,0 +1,13 @@
+# Weekly pull requests for newer versions of the Go modules and of the GitHub
+# Actions used in the workflows and in action.yml.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

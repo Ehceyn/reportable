@@ -1,0 +1,10 @@
+# The Alpine package's URL has no "distro" qualifier, so nothing says which
+# Alpine release it is from. The vulnerability database matches Alpine
+# packages only per release: a lookup without one finds nothing, whatever the
+# package. The component must be reported as not checked, not as clean.
+answer: "no"
+cases: []
+checked: 1
+unchecked: 1
+notes: 0
+product: acme-sensor-firmware

@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Formatting
+        if: runner.os == 'Linux'
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: go.mod and go.sum are tidy
+        if: runner.os == 'Linux'
+        run: go mod tidy -diff
+
+      - name: Vet
+        run: go vet ./...
+
+      # The tests need no network: the vulnerability data they use is
+      # recorded in testdata/.
+      - name: Test
+        run: go test ./...
+
+      - name: Test with the race detector
+        if: runner.os == 'Linux'
+        run: go test -race ./...
+
+      - name: Build
+        run: go build ./cmd/reportable
+
+  # Builds and runs the GitHub Action from this checkout, as a user's workflow
+  # would. Unlike the tests, this contacts CISA, ENISA and the OSV database.
+  action:
+    name: Action (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check a product that contains Log4Shell
+        id: reportable
+        uses: ./
+        with:
+          sbom: testdata/fixtures/log4shell-cyclonedx-json/sbom.cdx.json
+          state-dir: ${{ runner.temp }}/reportable-state
+          fail-on: never
+
+      - name: The action reports that a decision is needed
+        shell: bash
+        env:
+          ANSWER: ${{ steps.reportable.outputs.answer }}
+          OPEN_CASES: ${{ steps.reportable.outputs.open-cases }}
+        run: |
+          echo "answer=$ANSWER open-cases=$OPEN_CASES"
+          test "$ANSWER" = "needs-decision"
+          test "$OPEN_CASES" -ge 1

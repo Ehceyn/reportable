@@ -1,0 +1,40 @@
+# Reporting deadlines for an actively exploited vulnerability.
+#
+# Source: Regulation (EU) 2024/2847 (Cyber Resilience Act), Article 14(2),
+# and Article 71(2) for the date from which Article 14 applies.
+# Last checked against the legal text on 2026-12-09.
+#
+# If you believe a value here is wrong, please open an issue or a pull request
+# that quotes the legal text. A test (internal/deadlines) pins these values, so
+# a change here must be made there too. That is deliberate: it makes sure a
+# deadline is never changed by accident.
+
+# Article 14 applies from 11 September 2026. Awareness of active exploitation
+# before this moment does not have to be reported retroactively
+# (Commission guidance C/2026/6013, paragraph 217).
+applies_from: "2026-09-11T00:00:00+02:00"
+
+stages:
+  - id: early-warning
+    name: Early warning
+    # "without undue delay and in any event within 24 hours of the manufacturer
+    # becoming aware of it"
+    within: 24h
+    counted_from: aware
+    legal_basis: Article 14(2)(a)
+
+  - id: notification
+    name: 72-hour notification
+    # "without undue delay and in any event within 72 hours of the manufacturer
+    # becoming aware of the actively exploited vulnerability"
+    within: 72h
+    counted_from: aware
+    legal_basis: Article 14(2)(b)
+
+  - id: final-report
+    name: Final report
+    # "no later than 14 days after a corrective or mitigating measure is
+    # available"
+    within: 14d
+    counted_from: fix-available
+    legal_basis: Article 14(2)(c)

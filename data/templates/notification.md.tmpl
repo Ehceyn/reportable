@@ -1,0 +1,91 @@
+# 72-hour notification: {{.ID}}
+
+> Draft prepared by Reportable {{.ToolVersion}} on {{.Generated}}.
+> Nothing has been submitted. This is not legal advice.
+>
+> Check every value, complete the parts marked `[FILL IN]`, then enter them in the
+> ENISA Single Reporting Platform: {{.PortalURL}}
+>
+> Field numbers and names follow the platform's glossary, version 1.7
+> (27 November 2026). The live form may have changed since.
+
+**Due: {{.Due}}** ({{.LegalBasis}}: within 72 hours of becoming aware).
+{{- if .AwareAtAssumed}}
+
+**Warning:** the time you became aware was not recorded, so this draft uses the
+time the tool first flagged the vulnerability. Record the real time with
+`reportable decide {{.ID}} --exploited yes --aware-at <time>`.
+{{- end}}
+
+The platform accepts this notification only after the early warning has been
+submitted. Open the same notification there and continue on the
+"72-hour Notification" tab.
+
+## Required
+
+### v21. General information (max. 4000 characters)
+
+Article 14(2)(b) asks for general information, as available, about the product
+concerned, the general nature of the exploit and of the vulnerability, the
+corrective or mitigating measures taken, and the measures users can take.
+
+{{limit 3000 .SuggestedGeneral}}
+
+{{fill "the general nature of the exploit, as far as you know it: how the vulnerability is being used against your product"}}
+
+## Optional at this stage
+
+### 15. Considered sensitivity of information (max. 255 characters)
+
+Article 14(2)(b) also asks how sensitive you consider the notified information
+to be.
+
+{{fill "why any of this information needs restricted handling, if it does. Do not use a generic confidentiality statement"}}
+
+### 16. Corrective or mitigating measures taken (max. 2000 characters)
+
+{{fill "what you have already done: for example a patch released, a service disabled, credentials revoked"}}
+
+### 17. Corrective or mitigating measures that users can take (max. 4000 characters)
+
+{{fill "step-by-step guidance for users: for example the version to install and what to do until then"}}
+
+### 18. Attack vector (max. 255 characters)
+
+{{fill "how the vulnerability can be reached: for example remote network access through an exposed interface"}}
+
+### v22. Date when a corrective or mitigating measure became available
+
+{{if .FixAvailableAt}}{{.FixAvailableAt}}{{else}}Not recorded yet. When a measure is available, record it with `reportable mark {{.ID}} --fix-available <time>`.{{end}}
+
+### v27. Malicious actor that has exploited or is exploiting the vulnerability (max. 100 characters)
+
+{{fill "confirmed information about the actor, or \"Unknown\""}}
+
+### v28 to v30. Particularly exceptional circumstances
+
+Only if one of the legally defined circumstances applies and further
+dissemination of the notification should be delayed. Leave empty otherwise.
+
+### Other optional fields
+
+- v23. Details about the security update or corrective measure
+- v24. Description of the severity of the vulnerability
+- v25. Description of the impact of the vulnerability
+
+These become required in the final report.
+
+## What the tool knows about this vulnerability
+{{if .Title}}
+{{.Title}}
+{{end}}{{if .Description}}
+{{.Description}}
+{{end}}
+- Product: {{if .ProductName}}{{.ProductName}}{{else}}not recorded{{end}}{{if .ProductVersions}}, version {{.ProductVersions}}{{end}}
+- Affected component: {{if .Components}}{{.Components}}{{else}}not recorded{{end}}
+{{- range .Evidence}}
+- Listed as exploited by {{.Source}} ({{.Ref}}){{if .Since}} since {{.Since}}{{end}}{{if .Detail}}; {{.Detail}}{{end}}
+{{- end}}
+{{if .AssessmentNote}}
+Your recorded note: {{.AssessmentNote}}
+{{end}}

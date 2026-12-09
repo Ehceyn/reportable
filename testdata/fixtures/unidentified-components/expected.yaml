@@ -1,0 +1,10 @@
+# Three of the four components cannot be compared against vulnerability data:
+# one has only a "generic" package URL, one has only a CPE, one has no
+# identifier at all. The answer is "no", but the report must say that it does
+# not cover them.
+answer: "no"
+cases: []
+checked: 1
+unchecked: 3
+notes: 0
+product: acme-sensor

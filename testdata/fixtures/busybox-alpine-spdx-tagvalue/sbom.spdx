@@ -1,0 +1,14 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: acme-sensor-firmware
+DocumentNamespace: https://example.com/spdx/acme-sensor-firmware-1
+Creator: Tool: example
+Created: 2026-12-01T00:00:00Z
+
+PackageName: busybox
+SPDXID: SPDXRef-Package-busybox
+PackageVersion: 1.31.1-r9
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+ExternalRef: PACKAGE-MANAGER purl pkg:apk/alpine/busybox@1.31.1-r9?arch=x86_64&distro=alpine-3.11.6

@@ -1,0 +1,16 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {"type": "container", "name": "acme-edge-image", "version": "3.1"}
+  },
+  "components": [
+    {"type": "library", "name": "libc6", "version": "2.36-9+deb12u1",
+     "purl": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u1?arch=amd64&distro=debian-12.1&package-id=fd70dbe21348d9ce&upstream=glibc"},
+    {"type": "library", "name": "libc-bin", "version": "2.36-9+deb12u1",
+     "purl": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u1?arch=amd64&distro=bookworm&source=glibc"},
+    {"type": "library", "name": "base-files", "version": "12.4+deb12u1",
+     "purl": "pkg:deb/debian/base-files@12.4%2Bdeb12u1?arch=amd64&distro=debian-12"}
+  ]
+}

@@ -1,0 +1,11 @@
+# Log4j 2.14.1 is affected by Log4Shell (CVE-2021-44228) and by the incomplete
+# fix that followed (CVE-2021-45046). Both are in the CISA KEV catalogue.
+# A public listing never gives "yes" on its own: a person has to decide.
+answer: needs-decision
+cases:
+  - CVE-2021-44228
+  - CVE-2021-45046
+checked: 2
+unchecked: 0
+notes: 0
+product: acme-gateway

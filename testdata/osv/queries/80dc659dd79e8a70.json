@@ -1,0 +1,10 @@
+{
+  "query": {
+    "package": {
+      "ecosystem": "Debian:12",
+      "name": "base-files"
+    },
+    "version": "12.4+deb12u1"
+  },
+  "result": {}
+}

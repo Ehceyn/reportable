@@ -1,0 +1,196 @@
+name: Reportable CRA check
+description: >-
+  Checks the components of a product against the public lists of exploited
+  vulnerabilities and says whether a report under Article 14 of the EU Cyber
+  Resilience Act is due.
+branding:
+  icon: alert-triangle
+  color: blue
+
+# The action builds Reportable from the source code at the version you pinned,
+# and keeps the built program in the workflow cache for later runs. The first
+# run of a version therefore takes a few minutes, and sets up Go for the rest
+# of the job (actions/setup-go); later runs start at once.
+#
+# Give at most one of sbom, dir, image and image-archive. With none, the
+# repository is scanned for lockfiles and manifests.
+
+inputs:
+  sbom:
+    description: SBOM file to check (CycloneDX JSON or XML; SPDX 2.x JSON, tag-value, YAML or RDF).
+    required: false
+    default: ""
+  dir:
+    description: Source directory to scan for lockfiles and manifests.
+    required: false
+    default: ""
+  image:
+    description: Container image to scan. Needs the docker command on the runner.
+    required: false
+    default: ""
+  image-archive:
+    description: Container image saved as a tar file (docker save) to scan.
+    required: false
+    default: ""
+  sbom-out:
+    description: When scanning a directory or image, also write the components found as a CycloneDX SBOM to this file.
+    required: false
+    default: ""
+  product:
+    description: Product name. Default, from the settings file or the SBOM.
+    required: false
+    default: ""
+  product-version:
+    description: Product version. Default, from the settings file or the SBOM.
+    required: false
+    default: ""
+  fail-on:
+    description: >-
+      When the step fails: "decision" (a decision is needed or a report is
+      due), "reportable" (only when a report is due) or "never".
+    required: false
+    default: decision
+  state-dir:
+    description: Directory holding the case file, the settings and the drafts. Commit it.
+    required: false
+    default: .reportable
+  format:
+    description: Format of the report in the job log, text, markdown or json.
+    required: false
+    default: text
+  output:
+    description: Write the report to this file instead of the job log.
+    required: false
+    default: ""
+
+outputs:
+  answer:
+    description: 'The answer for the product: "yes", "no" or "needs-decision". Empty if the check itself failed.'
+    value: ${{ steps.check.outputs.answer }}
+  open-cases:
+    description: Number of cases that still need a decision or a notification.
+    value: ${{ steps.check.outputs.open-cases }}
+
+runs:
+  using: composite
+  steps:
+    - name: Identify the Reportable source code
+      id: source
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        # The version of the action that the workflow pinned, such as v0.1.0.
+        ACTION_REF: ${{ github.action_ref }}
+      run: |
+        # The version to show in reports: the release number for a release
+        # tag, otherwise the branch or commit the workflow pinned.
+        version=""
+        if [[ "$ACTION_REF" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+          version="$ACTION_REF"
+          if [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+            version="${version#v}"
+          fi
+        fi
+
+        # One key for exactly this source code and version, so that the built
+        # program is reused between runs and rebuilt whenever either changes.
+        files=$(find . -type f \( -name '*.go' -o -name go.mod -o -name go.sum -o -path './data/*' \) ! -path './testdata/*' ! -path './.git/*' | LC_ALL=C sort)
+        key=$(
+          {
+            printf 'version=%s\n' "$version"
+            printf '%s\n' "$files"
+            printf '%s\n' "$files" | xargs git hash-object --no-filters
+          } | git hash-object --stdin
+        )
+
+        program=reportable
+        if [ "$RUNNER_OS" = "Windows" ]; then
+          program=reportable.exe
+        fi
+
+        {
+          echo "version=$version"
+          echo "key=$key"
+          echo "program=$program"
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Look for the program built by an earlier run
+      id: cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/reportable-${{ steps.source.outputs.key }}
+        key: reportable-${{ runner.os }}-${{ runner.arch }}-${{ steps.source.outputs.key }}
+
+    - name: Set up Go
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/setup-go@v7
+      with:
+        go-version-file: ${{ github.action_path }}/go.mod
+        cache: false
+
+    - name: Build Reportable
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        CGO_ENABLED: "0"
+        OUT_DIR: ${{ runner.temp }}/reportable-${{ steps.source.outputs.key }}
+        PROGRAM: ${{ steps.source.outputs.program }}
+        VERSION: ${{ steps.source.outputs.version }}
+      run: |
+        ldflags="-s -w"
+        if [ -n "$VERSION" ]; then
+          # The path before ".Version" is the module path from go.mod.
+          ldflags="$ldflags -X reportable/internal/version.Version=$VERSION"
+        fi
+        mkdir -p "$OUT_DIR"
+        go build -trimpath -buildvcs=false -ldflags "$ldflags" -o "$OUT_DIR/$PROGRAM" ./cmd/reportable
+
+    - name: Keep the program for later runs
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.temp }}/reportable-${{ steps.source.outputs.key }}
+        key: reportable-${{ runner.os }}-${{ runner.arch }}-${{ steps.source.outputs.key }}
+
+    - name: Check
+      id: check
+      shell: bash
+      env:
+        REPORTABLE: ${{ runner.temp }}/reportable-${{ steps.source.outputs.key }}/${{ steps.source.outputs.program }}
+        # Inputs are passed as environment variables, never pasted into the
+        # script, so that their content cannot be run as a command.
+        INPUT_SBOM: ${{ inputs.sbom }}
+        INPUT_DIR: ${{ inputs.dir }}
+        INPUT_IMAGE: ${{ inputs.image }}
+        INPUT_IMAGE_ARCHIVE: ${{ inputs.image-archive }}
+        INPUT_SBOM_OUT: ${{ inputs.sbom-out }}
+        INPUT_PRODUCT: ${{ inputs.product }}
+        INPUT_PRODUCT_VERSION: ${{ inputs.product-version }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_STATE_DIR: ${{ inputs.state-dir }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+      run: |
+        args=(check)
+        add() {
+          if [ -n "$2" ]; then
+            args+=("$1" "$2")
+          fi
+        }
+        add --sbom "$INPUT_SBOM"
+        add --dir "$INPUT_DIR"
+        add --image "$INPUT_IMAGE"
+        add --image-archive "$INPUT_IMAGE_ARCHIVE"
+        add --sbom-out "$INPUT_SBOM_OUT"
+        add --product "$INPUT_PRODUCT"
+        add --product-version "$INPUT_PRODUCT_VERSION"
+        add --fail-on "$INPUT_FAIL_ON"
+        add --state-dir "$INPUT_STATE_DIR"
+        add --format "$INPUT_FORMAT"
+        add --output "$INPUT_OUTPUT"
+
+        # The program adds the report to the job summary and sets this step's
+        # outputs itself. Its exit code decides whether the step fails:
+        # 2 a decision is needed, 3 a report is due, 1 the check itself failed.
+        "$REPORTABLE" "${args[@]}"

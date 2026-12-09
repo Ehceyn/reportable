@@ -1,0 +1,11 @@
+# sudo 1.8.27-1+deb10u2 on Debian 10 is affected by "Baron Samedit"
+# (CVE-2021-3156), which is in the CISA KEV catalogue. Debian publishes it as
+# an advisory (DSA-4839-1) that names the CVE, so this also checks that a
+# distribution advisory is traced back to its CVE.
+answer: needs-decision
+cases:
+  - CVE-2021-3156
+checked: 1
+unchecked: 0
+notes: 1
+product: acme-appliance

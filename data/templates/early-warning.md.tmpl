@@ -1,0 +1,116 @@
+# Early warning: {{.ID}}
+
+> Draft prepared by Reportable {{.ToolVersion}} on {{.Generated}}.
+> Nothing has been submitted. This is not legal advice.
+>
+> Check every value, complete the parts marked `[FILL IN]`, then enter them in the
+> ENISA Single Reporting Platform: {{.PortalURL}}
+>
+> Field numbers and names follow the platform's glossary, version 1.7
+> (27 November 2026). The live form may have changed since.
+
+**Due: {{.Due}}** ({{.LegalBasis}}: within 24 hours of becoming aware).
+{{- if .AwareAtAssumed}}
+
+**Warning:** the time you became aware was not recorded, so this draft uses the
+time the tool first flagged the vulnerability. Record the real time with
+`reportable decide {{.ID}} --exploited yes --aware-at <time>`.
+{{- end}}
+
+## Required
+
+### 1. Notification type
+
+Vulnerability (actively exploited vulnerability)
+
+### 2. Title (max. 255 characters)
+
+{{limit 255 .SuggestedTitle}}
+
+### 3. Summary (max. 4000 characters)
+
+{{limit 4000 .SuggestedSummary}}
+
+{{fill "what you observed: how you learned that the vulnerability has been exploited in your product, and where things stand with a fix or mitigation"}}
+
+### 4. Manufacturer name
+
+{{if .Manufacturer}}{{.Manufacturer}}{{else}}Filled in by the platform from your registration.{{end}}
+
+### 5. Member States where the product is available
+
+{{if .MemberStates}}{{.MemberStates}}{{else}}{{fill "every Member State where you know the product has been made available"}}{{end}}
+
+The platform shows your CSIRT designated as coordinator automatically.
+
+### 6. Product name (max. 255 characters)
+
+{{if .ProductName}}{{limit 255 .ProductName}}{{else}}{{fill "the official name of the affected product"}}{{end}}
+
+### 7. Product version (max. 255 characters)
+
+{{if .ProductVersions}}{{limit 255 .ProductVersions}}{{else}}{{fill "every affected version, release, build or model"}}{{end}}
+
+Check that this lists every affected version, not only the one that was scanned.
+
+### v26. Date and time when you became aware of the actively exploited vulnerability
+
+{{.AwareAt}}
+
+## Optional at this stage
+
+### 12. Component name (max. 255 characters)
+
+{{if .Components}}{{limit 255 .Components}}{{else}}{{fill "the affected software or hardware component, if it helps"}}{{end}}
+
+### v19. CVE ID
+
+{{if .CVE}}{{.CVE}}{{else}}None assigned, or not known.{{end}}
+
+### v20. EUVD ID
+
+{{if .EUVD}}{{.EUVD}}{{else}}None assigned, or not known.{{end}}
+
+### 13. Mitigating measure expected shortly
+
+{{fill "Yes, No, or Already exists"}}
+
+### 14. User action able to reduce impact (max. 4000 characters)
+
+{{fill "what users can do right now to reduce the risk, if anything"}}
+
+### 15. Considered sensitivity of information (max. 255 characters)
+
+{{fill "why any of this information needs restricted handling, if it does. Do not use a generic confidentiality statement"}}
+
+### Other optional fields
+
+The form also accepts these now. They become required in the final report, so
+start collecting them:
+
+- 16. Corrective or mitigating measures taken
+- 17. Corrective or mitigating measures that users can take
+- v22. Date when a corrective or mitigating measure became available
+- v23. Details about the security update or corrective measure
+- v24. Description of the severity of the vulnerability
+- v25. Description of the impact of the vulnerability
+- v27. Malicious actor that has exploited or is exploiting the vulnerability
+
+Product classification fields (7a, 8, 9, 10, 11) are optional too.
+
+## What the tool knows about this vulnerability
+{{if .Title}}
+{{.Title}}
+{{end}}{{if .Description}}
+{{.Description}}
+{{end}}{{range .Evidence}}
+- Listed as exploited by {{.Source}} ({{.Ref}}){{if .Since}} since {{.Since}}{{end}}{{if .Detail}}; {{.Detail}}{{end}}
+{{- end}}
+{{if .AssessmentNote}}
+Your recorded note: {{.AssessmentNote}}
+{{end}}
+## Also required
+
+Article 14(8) requires you to inform the affected users of the product, and
+where appropriate all users, about the vulnerability and about any measures
+they can take. That is separate from this notification.

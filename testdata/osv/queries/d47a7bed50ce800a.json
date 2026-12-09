@@ -1,0 +1,10 @@
+{
+  "query": {
+    "package": {
+      "ecosystem": "Debian:12",
+      "name": "libc6"
+    },
+    "version": "2.36-9+deb12u1"
+  },
+  "result": {}
+}
