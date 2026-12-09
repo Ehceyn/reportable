@@ -141,7 +141,7 @@ runs:
         ldflags="-s -w"
         if [ -n "$VERSION" ]; then
           # The path before ".Version" is the module path from go.mod.
-          ldflags="$ldflags -X reportable/internal/version.Version=$VERSION"
+          ldflags="$ldflags -X github.com/Ehceyn/reportable/internal/version.Version=$VERSION"
         fi
         mkdir -p "$OUT_DIR"
         go build -trimpath -buildvcs=false -ldflags "$ldflags" -o "$OUT_DIR/$PROGRAM" ./cmd/reportable

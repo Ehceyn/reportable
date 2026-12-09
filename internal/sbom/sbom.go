@@ -37,7 +37,7 @@ import (
 	"github.com/spdx/tools-golang/tagvalue"
 	spdxyaml "github.com/spdx/tools-golang/yaml"
 
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 // Format is a supported SBOM file format.

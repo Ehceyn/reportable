@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"reportable/internal/cases"
-	"reportable/internal/deadlines"
-	"reportable/internal/draft"
-	"reportable/internal/feeds"
-	"reportable/internal/model"
-	"reportable/internal/verdict"
+	"github.com/Ehceyn/reportable/internal/cases"
+	"github.com/Ehceyn/reportable/internal/deadlines"
+	"github.com/Ehceyn/reportable/internal/draft"
+	"github.com/Ehceyn/reportable/internal/feeds"
+	"github.com/Ehceyn/reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/verdict"
 )
 
 // Disclaimer is shown with every report.

@@ -1,4 +1,4 @@
-module reportable
+module github.com/Ehceyn/reportable
 
 go 1.27.3
 

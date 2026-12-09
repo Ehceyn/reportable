@@ -90,9 +90,15 @@ Reportable is written in Go. Until release binaries are published, build it
 from source (Go 1.27.3 or newer):
 
 ```
-git clone https://github.com/OWNER/reportable
+git clone https://github.com/Ehceyn/reportable
 cd reportable
 go build -o reportable ./cmd/reportable
+```
+
+Or, without cloning:
+
+```
+go install github.com/Ehceyn/reportable/cmd/reportable@latest
 ```
 
 ## Use
@@ -236,7 +242,7 @@ unless the check failed.
 ### GitHub Actions
 
 ```yaml
-- uses: OWNER/reportable@v0.1.0
+- uses: Ehceyn/reportable@v0.1.0
   with:
     sbom: sbom.cdx.json
 ```

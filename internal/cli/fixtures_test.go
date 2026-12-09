@@ -14,8 +14,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"reportable/internal/cli"
-	"reportable/internal/osvreplay"
+	"github.com/Ehceyn/reportable/internal/cli"
+	"github.com/Ehceyn/reportable/internal/osvreplay"
 )
 
 // The fixture tests run the whole check, including the real vulnerability

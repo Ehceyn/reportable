@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"reportable/internal/cases"
-	"reportable/internal/deadlines"
-	"reportable/internal/feeds"
-	"reportable/internal/findings"
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/cases"
+	"github.com/Ehceyn/reportable/internal/deadlines"
+	"github.com/Ehceyn/reportable/internal/feeds"
+	"github.com/Ehceyn/reportable/internal/findings"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 var (

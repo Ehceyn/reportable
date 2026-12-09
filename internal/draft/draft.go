@@ -13,14 +13,14 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"reportable/data"
-	"reportable/internal/cases"
-	"reportable/internal/config"
-	"reportable/internal/deadlines"
-	"reportable/internal/feeds"
-	"reportable/internal/model"
-	"reportable/internal/verdict"
-	"reportable/internal/version"
+	"github.com/Ehceyn/reportable/data"
+	"github.com/Ehceyn/reportable/internal/cases"
+	"github.com/Ehceyn/reportable/internal/config"
+	"github.com/Ehceyn/reportable/internal/deadlines"
+	"github.com/Ehceyn/reportable/internal/feeds"
+	"github.com/Ehceyn/reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/verdict"
+	"github.com/Ehceyn/reportable/internal/version"
 )
 
 // PortalURL is the ENISA Single Reporting Platform, where notifications are

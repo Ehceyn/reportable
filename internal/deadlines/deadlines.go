@@ -11,7 +11,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"reportable/data"
+	"github.com/Ehceyn/reportable/data"
 )
 
 // Stage identifiers. They match the "id" values in data/deadlines.yaml.

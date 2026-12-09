@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"reportable/internal/feeds"
-	"reportable/internal/model"
-	"reportable/internal/scan"
+	"github.com/Ehceyn/reportable/internal/feeds"
+	"github.com/Ehceyn/reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/scan"
 )
 
 // index builds a list of exploited vulnerabilities:

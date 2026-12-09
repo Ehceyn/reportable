@@ -7,7 +7,7 @@ import (
 	"os"
 	"os/signal"
 
-	"reportable/internal/cli"
+	"github.com/Ehceyn/reportable/internal/cli"
 )
 
 func main() {

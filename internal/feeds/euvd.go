@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 // euvdPage is one page of the EUVD search API.

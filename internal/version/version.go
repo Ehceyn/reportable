@@ -3,7 +3,7 @@ package version
 
 // Version is set at build time with
 //
-//	-ldflags "-X reportable/internal/version.Version=1.2.3"
+//	-ldflags "-X github.com/Ehceyn/reportable/internal/version.Version=1.2.3"
 var Version = "0.1.0-dev"
 
 // UserAgent is sent with every outgoing request.

@@ -11,7 +11,7 @@ import (
 
 	"github.com/google/osv-scalibr/purl"
 
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 const fixtures = "../../testdata/fixtures"

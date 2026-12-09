@@ -35,7 +35,7 @@ package verdict
 import (
 	"time"
 
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 // Answer is the outcome for one vulnerability.

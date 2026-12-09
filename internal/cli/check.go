@@ -12,18 +12,18 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"reportable/internal/cases"
-	"reportable/internal/config"
-	"reportable/internal/deadlines"
-	"reportable/internal/draft"
-	"reportable/internal/feeds"
-	"reportable/internal/findings"
-	"reportable/internal/model"
-	"reportable/internal/report"
-	"reportable/internal/sbom"
-	"reportable/internal/scan"
-	"reportable/internal/verdict"
-	"reportable/internal/version"
+	"github.com/Ehceyn/reportable/internal/cases"
+	"github.com/Ehceyn/reportable/internal/config"
+	"github.com/Ehceyn/reportable/internal/deadlines"
+	"github.com/Ehceyn/reportable/internal/draft"
+	"github.com/Ehceyn/reportable/internal/feeds"
+	"github.com/Ehceyn/reportable/internal/findings"
+	"github.com/Ehceyn/reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/report"
+	"github.com/Ehceyn/reportable/internal/sbom"
+	"github.com/Ehceyn/reportable/internal/scan"
+	"github.com/Ehceyn/reportable/internal/verdict"
+	"github.com/Ehceyn/reportable/internal/version"
 )
 
 type checkOptions struct {

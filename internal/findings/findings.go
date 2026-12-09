@@ -7,9 +7,9 @@ import (
 	"sort"
 	"strconv"
 
-	"reportable/internal/feeds"
-	"reportable/internal/model"
-	"reportable/internal/scan"
+	"github.com/Ehceyn/reportable/internal/feeds"
+	"github.com/Ehceyn/reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/scan"
 )
 
 // Finding is an exploited vulnerability that affects at least one component.

@@ -20,7 +20,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"reportable/internal/report"
+	"github.com/Ehceyn/reportable/internal/report"
 )
 
 const repoRoot = "../.."

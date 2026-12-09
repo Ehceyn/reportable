@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"reportable/internal/sbom"
-	"reportable/internal/scan"
+	"github.com/Ehceyn/reportable/internal/sbom"
+	"github.com/Ehceyn/reportable/internal/scan"
 )
 
 // TestParity checks that an SBOM of a container image leads to the same

@@ -3,7 +3,8 @@
 # Copy this file to .github/workflows/reportable.yml in the repository of your
 # product, then:
 #
-#   1. Replace OWNER/reportable@v0.1.0 with the release you want to use.
+#   1. Check that the version in "uses: Ehceyn/reportable@v0.1.0" is the
+#      release you want to use.
 #   2. Point the check at your product (see "What is checked" below).
 #
 # What it does: every day, and on every push to main, it compares the
@@ -53,7 +54,7 @@ jobs:
       # If an earlier step of this job builds the SBOM or the image, put that
       # step above this one.
       - name: Check
-        uses: OWNER/reportable@v0.1.0
+        uses: Ehceyn/reportable@v0.1.0
         with:
           dir: .
 

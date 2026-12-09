@@ -18,11 +18,11 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"reportable/internal/deadlines"
-	"reportable/internal/feeds"
-	"reportable/internal/findings"
-	"reportable/internal/model"
-	"reportable/internal/verdict"
+	"github.com/Ehceyn/reportable/internal/deadlines"
+	"github.com/Ehceyn/reportable/internal/feeds"
+	"github.com/Ehceyn/reportable/internal/findings"
+	"github.com/Ehceyn/reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/verdict"
 )
 
 // FileName is the name of the case file inside the state directory.

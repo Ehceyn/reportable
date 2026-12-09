@@ -22,7 +22,7 @@ import (
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/google/osv-scanner/v2/pkg/osvscanner"
 
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 // Options says what to scan. Exactly one of SBOMPath, Dir, Image and

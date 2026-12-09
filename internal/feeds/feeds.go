@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 // Names of the sources, as shown to the user.

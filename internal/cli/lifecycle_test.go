@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"reportable/internal/cases"
-	"reportable/internal/cli"
+	"github.com/Ehceyn/reportable/internal/cases"
+	"github.com/Ehceyn/reportable/internal/cli"
 )
 
 const (

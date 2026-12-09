@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"reportable/internal/model"
+	"github.com/Ehceyn/reportable/internal/model"
 )
 
 var (

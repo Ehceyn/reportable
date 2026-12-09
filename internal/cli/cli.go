@@ -15,10 +15,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"reportable/internal/cases"
-	"reportable/internal/config"
-	"reportable/internal/deadlines"
-	"reportable/internal/version"
+	"github.com/Ehceyn/reportable/internal/cases"
+	"github.com/Ehceyn/reportable/internal/config"
+	"github.com/Ehceyn/reportable/internal/deadlines"
+	"github.com/Ehceyn/reportable/internal/version"
 )
 
 // Exit codes. They let a CI job tell "nothing to do" from "a person must
