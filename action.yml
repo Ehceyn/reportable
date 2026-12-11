@@ -1,8 +1,9 @@
 name: Reportable CRA check
+# The GitHub Marketplace shows the description on its cards; keep it under
+# 125 characters.
 description: >-
-  Checks the components of a product against the public lists of exploited
-  vulnerabilities and says whether a report under Article 14 of the EU Cyber
-  Resilience Act is due.
+  Checks a product's components for exploited vulnerabilities and says if a
+  report is due under the EU Cyber Resilience Act.
 branding:
   icon: alert-triangle
   color: blue

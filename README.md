@@ -250,7 +250,7 @@ unless the check failed.
 ### GitHub Actions
 
 ```yaml
-- uses: Ehceyn/reportable@v0.1.0
+- uses: Ehceyn/reportable@v0.1.1
   with:
     sbom: sbom.cdx.json
 ```

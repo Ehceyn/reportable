@@ -45,7 +45,9 @@ func TestMain(m *testing.M) {
 }
 
 type actionFile struct {
-	Inputs map[string]struct {
+	Name        string `yaml:"name"`
+	Description string `yaml:"description"`
+	Inputs      map[string]struct {
 		Default string `yaml:"default"`
 	} `yaml:"inputs"`
 	Outputs map[string]struct {
@@ -168,6 +170,19 @@ func TestActionInputsAreCheckFlags(t *testing.T) {
 		if s.Run != "" && s.Shell != "bash" {
 			t.Errorf("step %q: shell = %q, want bash", s.Name, s.Shell)
 		}
+	}
+}
+
+// The GitHub Marketplace lists the action under its name and description.
+// Its form is understood to accept descriptions of up to 125 characters; the
+// limit is not in GitHub's documentation, so this keeps to it to be safe.
+func TestActionFitsTheMarketplace(t *testing.T) {
+	action := loadAction(t)
+	if action.Name == "" {
+		t.Error("action.yml has no name")
+	}
+	if n := len([]rune(action.Description)); n == 0 || n > 125 {
+		t.Errorf("the description in action.yml has %d characters, want 1 to 125: %q", n, action.Description)
 	}
 }
 
