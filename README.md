@@ -86,8 +86,19 @@ with a test for every row.
 
 ## Install
 
-Reportable is written in Go. Until release binaries are published, build it
-from source (Go 1.27.3 or newer):
+Download the program for your system from the
+[releases page](https://github.com/Ehceyn/reportable/releases), unpack it and
+put `reportable` somewhere on your `PATH`. There are builds for Linux, macOS
+and Windows, each for Intel/AMD (`amd64`) and ARM (`arm64`) processors. Every
+release has a `checksums.txt` with the SHA-256 checksum of each download.
+
+Or build it yourself, with Go 1.27.3 or newer:
+
+```
+go install github.com/Ehceyn/reportable/cmd/reportable@latest
+```
+
+or from a checkout:
 
 ```
 git clone https://github.com/Ehceyn/reportable
@@ -95,11 +106,8 @@ cd reportable
 go build -o reportable ./cmd/reportable
 ```
 
-Or, without cloning:
-
-```
-go install github.com/Ehceyn/reportable/cmd/reportable@latest
-```
+`reportable --version` says which version you have. Every report and every
+draft names it too.
 
 ## Use
 

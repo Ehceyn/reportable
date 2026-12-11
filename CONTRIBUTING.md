@@ -153,6 +153,10 @@ git push origin v0.2.0
 them with their checksums. The tag is also the version that users of the
 action pin.
 
+The version number is written nowhere in the code. A released program gets it
+from the tag when it is built; any other build reads it from what Go records
+about the commit it was built from (see `internal/version`).
+
 ## Reporting a security problem in the tool
 
 Please do not open a public issue. See [SECURITY.md](SECURITY.md).
