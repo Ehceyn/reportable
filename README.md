@@ -1,5 +1,7 @@
 # Reportable
 
+[![Listed on the GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Reportable%20CRA%20check-2ea44f?logo=github)](https://github.com/marketplace/actions/reportable-cra-check)
+
 Reportable tells a manufacturer whether an exploited vulnerability in its
 product must be reported under Article 14 of the EU Cyber Resilience Act (CRA),
 keeps track of the deadlines, and drafts the three notifications.
@@ -12,6 +14,10 @@ question:
 Every answer comes with its reason and the legal text it rests on.
 
 Reportable is a single program with no server. It runs on a laptop and in CI.
+
+A hosted version for teams is being built: it keeps watching your products
+and tracks the deadlines in a browser. If you would use it,
+[say so in this discussion](https://github.com/Ehceyn/reportable/discussions/2).
 
 **It is not legal advice.** It helps you find and track reporting duties. The
 decision and the report are yours.
@@ -248,6 +254,9 @@ Exit codes of `check`:
 unless the check failed.
 
 ### GitHub Actions
+
+The action is listed on the
+[GitHub Marketplace](https://github.com/marketplace/actions/reportable-cra-check).
 
 ```yaml
 - uses: Ehceyn/reportable@v0.1.1
