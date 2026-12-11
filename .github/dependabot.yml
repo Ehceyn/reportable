@@ -6,6 +6,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # osv-scanner is built against one exact version of osv-scalibr, and a
+      # newer one on its own does not compile. It moves when osv-scanner does:
+      # an update of osv-scanner brings the osv-scalibr it needs.
+      - dependency-name: github.com/google/osv-scalibr
 
   - package-ecosystem: github-actions
     directory: /
